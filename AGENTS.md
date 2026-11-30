@@ -11,3 +11,5 @@
 - Keep Tawk.to behind the branded Live support control and suppress its standalone launcher so chat entry stays consistent with the site UI.
 - Build every shareable link (affiliate referrals, SEO/social metadata) from the canonical site domain in `src/lib/site.ts`, never `window.location.origin`, so visitors never receive the hosting preview address.
 - Use the shared password-policy module for signup, recovery and password-change validation so all forms apply the same length rule; hosted auth settings remain authoritative.
+
+- Use shared broker availability helpers in listings and every checkout step so temporary maintenance cannot be bypassed by checkout search parameters.

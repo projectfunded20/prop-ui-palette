@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {crypto,instantPlans,challengePlans,prepareOrder} from './vexo-data'
+import {brokers,isBrokerAvailable,selectableBroker,crypto,instantPlans,challengePlans,prepareOrder} from './vexo-data'
 
 test('BEP20 uses the approved wallet',()=>{
   assert.equal(crypto.find(n=>n.id==='USDT BEP20')?.address,'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91')
@@ -20,4 +20,10 @@ test('no coupon or supplied discount can reduce an order price',()=>{
     assert.equal(order.price,plan.price)
     assert.equal(order.coupon,null)
   }
+})
+test("Quotex remains listed but cannot be selected during maintenance",()=>{
+  assert.ok(brokers.some(b=>b.name==='Quotex'))
+  assert.equal(isBrokerAvailable('Quotex'),false)
+  assert.equal(selectableBroker('Quotex'),'Pocket Option')
+  for(const broker of brokers.filter(b=>b.name!=='Quotex')) assert.equal(selectableBroker(broker.name),broker.name)
 })

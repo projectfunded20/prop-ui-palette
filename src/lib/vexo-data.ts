@@ -18,6 +18,9 @@ export const challengePlans:Plan[] = [
 export const brokers = [
   {name:'Pocket Option',lightSurface:true,logo:pocket,note:'Fast execution, wide instrument range'},{name:'Quotex',logo:quotex,note:'Low-latency order routing'},{name:'Binomo',logo:binomo,note:'Clean charting, mobile-first'},{name:'Olymp Trade',lightSurface:true,logo:olymp,note:'Established platform, deep liquidity'},{name:'Tradowix',lightSurface:true,logo:tradowix,note:'Institutional grade speed, high reliability',wordmark:true},{name:'XPrime',logo:xprime,note:'Precision execution, transparent payouts'},
 ]
+export const brokerMaintenanceNotice = 'Quotex accounts are temporarily unavailable due to maintenance. We are updating and will be back soon.'
+export function isBrokerAvailable(name:string){return brokers.some(b=>b.name===name)&&name!=='Quotex'}
+export function selectableBroker(name?:string){return name&&isBrokerAvailable(name)?name:'Pocket Option'}
 export const crypto = [
   {id:'USDT ERC20',network:'Ethereum Network (ERC-20)',logo:usdt,address:'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91'},
   {id:'USDT TRC20',network:'TRON Network (TRC-20)',logo:usdt,address:'TZHcnHMo6MkM6rMrBEAZ59e3nmCTTaCBS7'},
