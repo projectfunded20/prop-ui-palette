@@ -21,9 +21,9 @@ test('no coupon or supplied discount can reduce an order price',()=>{
     assert.equal(order.coupon,null)
   }
 })
-test("Quotex remains listed but cannot be selected during maintenance",()=>{
+test('Quotex is listed and selectable like every other broker',()=>{
   assert.ok(brokers.some(b=>b.name==='Quotex'))
-  assert.equal(isBrokerAvailable('Quotex'),false)
-  assert.equal(selectableBroker('Quotex'),'Pocket Option')
-  for(const broker of brokers.filter(b=>b.name!=='Quotex')) assert.equal(selectableBroker(broker.name),broker.name)
+  assert.equal(isBrokerAvailable('Quotex'),true)
+  assert.equal(selectableBroker('Quotex'),'Quotex')
+  for(const broker of brokers) assert.equal(selectableBroker(broker.name),broker.name)
 })
