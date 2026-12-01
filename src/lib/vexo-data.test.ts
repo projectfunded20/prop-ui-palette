@@ -3,15 +3,15 @@ import assert from 'node:assert/strict'
 import {brokers,isBrokerAvailable,selectableBroker,crypto,instantPlans,challengePlans,prepareOrder} from './vexo-data'
 
 test('BEP20 uses the approved wallet',()=>{
-  assert.equal(crypto.find(n=>n.id==='USDT BEP20')?.address,'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91')
+  assert.equal(crypto.find(n=>n.id==='USDT BEP20')?.address,'0x7cb2B926B7E892eF2cd8E1AFFA3715BeFE52CA7d')
 })
 test('TRC20 uses the approved wallet',()=>{
-  assert.equal(crypto.find(n=>n.id==='USDT TRC20')?.address,'TZHcnHMo6MkM6rMrBEAZ59e3nmCTTaCBS7')
+  assert.equal(crypto.find(n=>n.id==='USDT TRC20')?.address,'TJTQp3TzFLnPVY113zMqh4NBLEsKoy3yjz')
 })
 test('ERC20, Ethereum and Bitcoin use the approved wallets',()=>{
-  assert.equal(crypto.find(n=>n.id==='USDT ERC20')?.address,'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91')
-  assert.equal(crypto.find(n=>n.id==='Ethereum')?.address,'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91')
-  assert.equal(crypto.find(n=>n.id==='Bitcoin')?.address,'bc1qplnk9gjnl6cc9fatt5ca2e6w2dafhmc9yzq8l0')
+  assert.equal(crypto.find(n=>n.id==='USDT ERC20')?.address,'0x7cb2B926B7E892eF2cd8E1AFFA3715BeFE52CA7d')
+  assert.equal(crypto.find(n=>n.id==='Ethereum')?.address,'0x7cb2B926B7E892eF2cd8E1AFFA3715BeFE52CA7d')
+  assert.equal(crypto.find(n=>n.id==='Bitcoin')?.address,'bc1q92uumc2cstgfnd2z86nstup2kyrmewjfsdhdyj')
 })
 test('no coupon or supplied discount can reduce an order price',()=>{
   for(const plan of [...instantPlans,...challengePlans]){

@@ -21,11 +21,11 @@ export const brokers = [
 export function isBrokerAvailable(name:string){return brokers.some(b=>b.name===name)}
 export function selectableBroker(name?:string){return name&&isBrokerAvailable(name)?name:'Pocket Option'}
 export const crypto = [
-  {id:'USDT ERC20',network:'Ethereum Network (ERC-20)',logo:usdt,address:'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91'},
-  {id:'USDT TRC20',network:'TRON Network (TRC-20)',logo:usdt,address:'TZHcnHMo6MkM6rMrBEAZ59e3nmCTTaCBS7'},
-  {id:'USDT BEP20',network:'BNB Smart Chain (BEP-20)',logo:usdt,address:'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91'},
-  {id:'Bitcoin',network:'Bitcoin Mainnet',logo:btc,address:'bc1qplnk9gjnl6cc9fatt5ca2e6w2dafhmc9yzq8l0'},
-  {id:'Ethereum',network:'Ethereum Mainnet',logo:eth,address:'0x17bD97B2e6E91F2e01123c61Da4E905B9A0A3f91'},
+  {id:'USDT ERC20',network:'Ethereum Network (ERC-20)',logo:usdt,address:'0x7cb2B926B7E892eF2cd8E1AFFA3715BeFE52CA7d'},
+  {id:'USDT TRC20',network:'TRON Network (TRC-20)',logo:usdt,address:'TJTQp3TzFLnPVY113zMqh4NBLEsKoy3yjz'},
+  {id:'USDT BEP20',network:'BNB Smart Chain (BEP-20)',logo:usdt,address:'0x7cb2B926B7E892eF2cd8E1AFFA3715BeFE52CA7d'},
+  {id:'Bitcoin',network:'Bitcoin Mainnet',logo:btc,address:'bc1q92uumc2cstgfnd2z86nstup2kyrmewjfsdhdyj'},
+  {id:'Ethereum',network:'Ethereum Mainnet',logo:eth,address:'0x7cb2B926B7E892eF2cd8E1AFFA3715BeFE52CA7d'},
 ]
 export const howItWorks = [
   ['Choose your account','Pick Instant funding for immediate access, or take the lower-cost Challenge path.'],['Trade within the rules','Work toward your objective while respecting the daily loss and drawdown limits.'],['Complete verification','We review your trading history against the published account rules.'],['Receive funding','Qualified traders receive account access and retain up to 92% of eligible payouts.'],
