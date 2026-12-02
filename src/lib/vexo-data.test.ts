@@ -27,8 +27,8 @@ test('Quotex is listed and selectable like every other broker',()=>{
   assert.equal(selectableBroker('Quotex'),'Quotex')
   for(const broker of brokers) assert.equal(selectableBroker(broker.name),broker.name)
 })
-test('combined funded open-trade exposure breaches at 79% of daily loss limit',()=>{
-  assert.equal(fundedAccountRules.openExposureBreachPercent,79)
+test('combined funded open-trade exposure breaches at 75% of daily loss limit',()=>{
+  assert.equal(fundedAccountRules.openExposureBreachPercent,75)
 })
 test('single funded trade is limited to one sixth of account size',()=>{
   assert.equal(fundedAccountRules.singleTradeSizeDivisor,6)

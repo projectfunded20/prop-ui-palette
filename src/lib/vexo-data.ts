@@ -30,7 +30,7 @@ export const crypto = [
 export const howItWorks = [
   ['Choose your account','Pick Instant funding for immediate access, or take the lower-cost Challenge path.'],['Trade within the rules','Work toward your objective while respecting the daily loss and drawdown limits.'],['Complete verification','We review your trading history against the published account rules.'],['Receive funding','Qualified traders receive account access and retain up to 92% of eligible payouts.'],
 ]
-export const fundedAccountRules = {openExposureBreachPercent:79,singleTradeSizeDivisor:6,maximumAccountsPerPerson:1,withdrawableCapitalPercent:0} as const
+export const fundedAccountRules = {openExposureBreachPercent:75,singleTradeSizeDivisor:6,maximumAccountsPerPerson:1,withdrawableCapitalPercent:0} as const
 export const fundedRulesIntro = 'These rules apply to every funded account. Breaking a rule breaches the account: it is blocked, pending withdrawals are cancelled, and profits made while breaking a rule are not paid out.'
 export const fundedRulesNote = 'Trading involves risk. Rules may be updated; the latest version on this page always applies.'
 export const fundedAccountFaqs = [
