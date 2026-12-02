@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {brokers,isBrokerAvailable,selectableBroker,crypto,instantPlans,challengePlans,prepareOrder} from './vexo-data'
+import {brokers,isBrokerAvailable,selectableBroker,crypto,instantPlans,challengePlans,prepareOrder,fundedAccountRules} from './vexo-data'
 
 test('BEP20 uses the approved wallet',()=>{
   assert.equal(crypto.find(n=>n.id==='USDT BEP20')?.address,'0x7cb2B926B7E892eF2cd8E1AFFA3715BeFE52CA7d')
@@ -26,4 +26,16 @@ test('Quotex is listed and selectable like every other broker',()=>{
   assert.equal(isBrokerAvailable('Quotex'),true)
   assert.equal(selectableBroker('Quotex'),'Quotex')
   for(const broker of brokers) assert.equal(selectableBroker(broker.name),broker.name)
+})
+test('combined funded open-trade exposure breaches at 79% of daily loss limit',()=>{
+  assert.equal(fundedAccountRules.openExposureBreachPercent,79)
+})
+test('single funded trade is limited to one sixth of account size',()=>{
+  assert.equal(fundedAccountRules.singleTradeSizeDivisor,6)
+})
+test('a person may hold only one funded account',()=>{
+  assert.equal(fundedAccountRules.maximumAccountsPerPerson,1)
+})
+test('none of the funded capital is withdrawable',()=>{
+  assert.equal(fundedAccountRules.withdrawableCapitalPercent,0)
 })
