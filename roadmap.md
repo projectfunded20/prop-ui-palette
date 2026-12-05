@@ -1,7 +1,7 @@
 # VEXO FUNDED — roadmap
 
 ## Current request
-- [x] Accept simple passwords of at least four characters in signup, recovery, and password-change forms.
+- [x] Correct the published response policy blocking Cloud auth; browser checks with the corrected policy confirm login/signup requests reach auth and a signed-in dashboard loads. Publish is required to replace the live policy; successful new signup/password login was not verified.
 
 ## Waiting on owner
 - [ ] Set hosted Auth settings → Email minimum password length to 4 and required characters to None; blocked on the owner's Auth settings change.

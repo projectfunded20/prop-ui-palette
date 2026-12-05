@@ -13,3 +13,4 @@
 - Use the shared password-policy module for signup, recovery and password-change validation so all forms apply the same length rule; hosted auth settings remain authoritative.
 
 - Use shared broker availability helpers in listings and every checkout step so temporary maintenance cannot be bypassed by checkout search parameters.
+- Derive CSP auth/realtime connection allowances from the configured HTTPS backend origin so published login works without allowing unrelated Cloud tenants.
