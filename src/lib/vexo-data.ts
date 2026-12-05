@@ -30,18 +30,44 @@ export const crypto = [
 export const howItWorks = [
   ['Choose your account','Pick Instant funding for immediate access, or take the lower-cost Challenge path.'],['Trade within the rules','Work toward your objective while respecting the daily loss and drawdown limits.'],['Complete verification','We review your trading history against the published account rules.'],['Receive funding','Qualified traders receive account access and retain up to 92% of eligible payouts.'],
 ]
-export const fundedAccountRules = {openExposureBreachPercent:75,singleTradeSizeDivisor:6,maximumAccountsPerPerson:1,withdrawableCapitalPercent:0} as const
-export const fundedRulesIntro = 'These rules apply to every funded account. Breaking a rule breaches the account: it is blocked, pending withdrawals are cancelled, and profits made while breaking a rule are not paid out.'
+export const fundedAccountRules = {
+  openExposureBreachPercent:75,
+  singleTradeSizeDivisor:6,
+  maximumAccountsPerPerson:1,
+  withdrawableCapitalPercent:0,
+  payoutConsistencyPercent:40,
+  inactivityDays:7,
+  minimumAgeYears:18,
+  newsRestrictionMinutes:2,
+  weekendHoldingAllowed:false,
+  kycRequiredBeforePayout:true,
+  credentialSharingAllowed:false,
+  martingaleAllowed:false,
+  gridTradingAllowed:false,
+  highFrequencyTradingAllowed:false,
+  latencyArbitrageAllowed:false,
+  thirdPartyPayoutsAllowed:false,
+} as const
+export const fundedRulesIntro = 'These rules apply to every funded account. Unless a rule specifically states a payout-only consequence, breaking a rule breaches the account: it is blocked, pending withdrawals are cancelled, and profits made while breaking a rule are not paid out.'
 export const fundedRulesNote = 'Trading involves risk. Rules may be updated; the latest version on this page always applies.'
 export const fundedAccountFaqs = [
   ['Funded Account Rules','What is the Daily Loss Limit?','Each funded plan has its own daily loss limit. If your losses in one day reach 100% of that limit, the account is breached.'],
   ['Funded Account Rules',`How much can I have in open trades at the same time? (${fundedAccountRules.openExposureBreachPercent}% Exposure Rule)`,`The combined stake of all live trades open at the same moment must stay strictly below ${fundedAccountRules.openExposureBreachPercent}% of your daily loss limit. Reaching ${fundedAccountRules.openExposureBreachPercent}% or more breaches the account automatically. Splitting a stake into several smaller trades does not avoid this rule: all simultaneous open trades count together.`],
   ['Funded Account Rules','What is the maximum size for a single trade?',`One trade cannot exceed 16⅔% of your account size (one ${fundedAccountRules.singleTradeSizeDivisor === 6 ? 'sixth' : `part in ${fundedAccountRules.singleTradeSizeDivisor}`}). This single-trade limit does not replace the combined open-trade exposure rule; both apply.`],
+  ['Funded Account Rules',`Is there a ${fundedAccountRules.payoutConsistencyPercent}% payout consistency rule?`,`Yes. For each payout period, your most profitable trading day must contribute no more than ${fundedAccountRules.payoutConsistencyPercent}% of total net closed profit. Above that level, the payout is paused until additional compliant profit reduces the percentage to ${fundedAccountRules.payoutConsistencyPercent}% or less. This is a payout eligibility condition and does not by itself breach the account.`],
+  ['Funded Account Rules',`What happens after ${fundedAccountRules.inactivityDays} days of inactivity?`,`You must open and close at least one genuine trade within every rolling ${fundedAccountRules.inactivityDays}-calendar-day period. A full ${fundedAccountRules.inactivityDays} calendar days without a closed trade breaches the funded account.`],
+  ['Funded Account Rules','What identity checks are required before a payout?',`You must be at least ${fundedAccountRules.minimumAgeYears} years old and complete identity and address verification before your first withdrawal. False, borrowed, altered or third-party documents breach the account. You must also meet applicable legal and broker country requirements.`],
+  ['Funded Account Rules','Can another person access or manage my funded account?','No. Only the registered and verified trader may log in or trade. Selling, renting, sharing credentials or allowing an account manager or another person to trade breaches the account.'],
   ['Funded Account Rules','Can I use a VPN or proxy? (IP Rule)','No. Logging in to a funded trading account through a VPN, proxy or Tor blocks the account immediately. Login time (Pakistan time), IP address and country are recorded. Use your normal home or mobile internet.'],
   ['Funded Account Rules','Can I withdraw the funded capital?',`No. ${fundedAccountRules.withdrawableCapitalPercent}% of the funded capital is withdrawable. Only real profits made while following every rule can be withdrawn.`],
   ['Funded Account Rules','Can one person have more than one funded account?',`No. Each person may hold only ${fundedAccountRules.maximumAccountsPerPerson} funded account. Shared, duplicate or multiple funded accounts are breached.`],
   ['Funded Account Rules','Is copy trading or hedging allowed?','No. Copying trades from other accounts or people, or opening opposite trades (UP and DOWN together) to lock in results, is not allowed.'],
+  ['Funded Account Rules','Are martingale, grid trading or averaging down allowed?','No. Increasing a stake to recover losses, running a grid of progressively larger trades or adding to a losing position is prohibited. Splitting one recovery strategy into smaller trades does not make it compliant.'],
+  ['Funded Account Rules','Are high-frequency trading and latency arbitrage allowed?','No. Trading designed to exploit quote delays, execution latency, stale prices, server errors or platform vulnerabilities is prohibited. High-frequency or tick-scalping behaviour intended to exploit the platform is also prohibited.'],
+  ['Funded Account Rules','What is the high-impact news trading restriction?',`No trade may be opened, closed or modified from ${fundedAccountRules.newsRestrictionMinutes} minutes before until ${fundedAccountRules.newsRestrictionMinutes} minutes after a scheduled high-impact economic announcement affecting the traded instrument. Trading inside this window breaches the account.`],
+  ['Funded Account Rules','Can I hold trades over the weekend?','No. All positions must be closed and all pending orders cancelled before the weekly market close. Holding a funded-account position over the weekend breaches the account.'],
   ['Funded Account Rules','Can I use bots, scripts or exploits?','No. Automated trading, bots, scripts, exploiting platform errors and any other system abuse breaches the account.'],
+  ['Funded Account Rules','Can I withdraw to another person’s wallet or payment account?','No. Withdrawal destinations must belong to the verified trader. Third-party wallets, payment accounts and identity details are not accepted, and ownership verification may be required.'],
   ['Funded Account Rules','How are withdrawals reviewed?','Every withdrawal request is checked against the full trade history. If any rule was broken, the withdrawal is cancelled and its amount returns to the account balance.'],
   ['Funded Account Rules','What happens if my account is breached?','The account is blocked and the reason is shown when you log in. Pending withdrawals are cancelled and refunded to the balance. Profits made while breaking a rule are not paid out.'],
   ['Funded Account Rules','Will I be asked to pay to unlock a withdrawal or restore my account?','Never. You will not be asked for a deposit or payment to unlock a withdrawal or restore a breached account. If anyone asks for money for this purpose, it is a scam. Report it through Live support.'],

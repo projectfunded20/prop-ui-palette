@@ -50,3 +50,33 @@ test('a person may hold only one funded account',()=>{
 test('none of the funded capital is withdrawable',()=>{
   assert.equal(fundedAccountRules.withdrawableCapitalPercent,0)
 })
+test('the best trading day may contribute at most 40% of payout-period profit',()=>{
+  assert.equal(fundedAccountRules.payoutConsistencyPercent,40)
+})
+test('seven full calendar days without a closed trade breach a funded account',()=>{
+  assert.equal(fundedAccountRules.inactivityDays,7)
+})
+test('funded traders must be adults and complete KYC before payout',()=>{
+  assert.equal(fundedAccountRules.minimumAgeYears,18)
+  assert.equal(fundedAccountRules.kycRequiredBeforePayout,true)
+})
+test('high-impact news restrictions extend two minutes before and after',()=>{
+  assert.equal(fundedAccountRules.newsRestrictionMinutes,2)
+})
+test('weekend holding is prohibited',()=>{
+  assert.equal(fundedAccountRules.weekendHoldingAllowed,false)
+})
+test('credential sharing is prohibited',()=>{
+  assert.equal(fundedAccountRules.credentialSharingAllowed,false)
+})
+test('martingale and grid recovery strategies are prohibited',()=>{
+  assert.equal(fundedAccountRules.martingaleAllowed,false)
+  assert.equal(fundedAccountRules.gridTradingAllowed,false)
+})
+test('high-frequency exploitation and latency arbitrage are prohibited',()=>{
+  assert.equal(fundedAccountRules.highFrequencyTradingAllowed,false)
+  assert.equal(fundedAccountRules.latencyArbitrageAllowed,false)
+})
+test('third-party payout destinations are prohibited',()=>{
+  assert.equal(fundedAccountRules.thirdPartyPayoutsAllowed,false)
+})
