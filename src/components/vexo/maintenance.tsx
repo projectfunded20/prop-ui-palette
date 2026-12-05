@@ -2,7 +2,7 @@ import {Construction} from 'lucide-react'
 
 // Single switch for the site-wide maintenance notice. Flip MAINTENANCE_MODE to
 // false to hide the notice everywhere at once; nothing else needs editing.
-export const MAINTENANCE_MODE = true
+export const MAINTENANCE_MODE = false
 
 export const MAINTENANCE_MESSAGE =
   'Scheduled maintenance in progress. Some services may be briefly unavailable.'
