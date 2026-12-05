@@ -2,13 +2,16 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {isValidPassword, MIN_PASSWORD_LENGTH} from './password-policy'
 
-test('five-character passwords are accepted without character composition requirements', () => {
-  assert.equal(MIN_PASSWORD_LENGTH, 5)
-  assert.equal(isValidPassword('abcde'), true)
+test('four-character passwords are accepted', () => {
+  assert.equal(MIN_PASSWORD_LENGTH, 4)
+  assert.equal(isValidPassword('abcd'), true)
 })
-test('passwords shorter than five characters are rejected', () => {
-  assert.equal(isValidPassword('abcd'), false)
+test('simple numeric four-character passwords are accepted without composition requirements', () => {
+  assert.equal(isValidPassword('1234'), true)
 })
-test('ten-character passwords remain accepted', () => {
+test('passwords shorter than four characters are rejected', () => {
+  assert.equal(isValidPassword('abc'), false)
+})
+test('longer passwords remain accepted', () => {
   assert.equal(isValidPassword('abcdefghij'), true)
 })

@@ -1,11 +1,10 @@
 # VEXO FUNDED — roadmap
 
 ## Current request
-- [x] Add strict missing funded-account rules only to the FAQ.
-- [x] Prepare an XPrime Option enforcement prompt covering every funded rule.
+- [x] Accept simple passwords of at least four characters in signup, recovery, and password-change forms.
 
 ## Waiting on owner
-- [ ] Align hosted password settings with the requested minimum; blocked on the owner's Auth settings change.
+- [ ] Set hosted Auth settings → Email minimum password length to 4 and required characters to None; blocked on the owner's Auth settings change.
 - [ ] Verify the external admin panel's live order-review flow; blocked on its URL/source access.
 
 ## Done
